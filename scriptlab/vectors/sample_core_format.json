@@ -1,0 +1,140 @@
+[
+ [
+  "Hand-written sample in Bitcoin Core's script_tests.json format. NOT Core's file: run scripts/fetch_vectors.sh for that."
+ ],
+ [
+  "0x01 0x0b",
+  "11 EQUAL",
+  "P2SH,STRICTENC",
+  "OK",
+  "push 11, compare"
+ ],
+ [
+  "0",
+  "NOP",
+  "P2SH,STRICTENC",
+  "EVAL_FALSE",
+  "false top"
+ ],
+ [
+  "",
+  "",
+  "P2SH",
+  "EVAL_FALSE",
+  "empty stack"
+ ],
+ [
+  "1",
+  "IF 0x50 ENDIF 1",
+  "P2SH,STRICTENC",
+  "BAD_OPCODE",
+  "OP_RESERVED executed"
+ ],
+ [
+  "0",
+  "IF 0x50 ENDIF 1",
+  "P2SH,STRICTENC",
+  "OK",
+  "OP_RESERVED unexecuted"
+ ],
+ [
+  "1",
+  "IF 1 ELSE CAT ENDIF",
+  "P2SH",
+  "DISABLED_OPCODE",
+  "disabled op in dead branch"
+ ],
+ [
+  "1",
+  "NOP1",
+  "P2SH,DISCOURAGE_UPGRADABLE_NOPS",
+  "DISCOURAGE_UPGRADABLE_NOPS",
+  "policy"
+ ],
+ [
+  "1",
+  "NOP1",
+  "P2SH",
+  "OK",
+  "consensus"
+ ],
+ [
+  "1 2",
+  "ADD 3 EQUAL",
+  "NONE",
+  "OK",
+  "arithmetic"
+ ],
+ [
+  "0x4c 0x01 0x01",
+  "1 EQUAL",
+  "MINIMALDATA",
+  "MINIMALDATA",
+  "non-minimal push"
+ ],
+ [
+  "0x4c 0x01 0x01",
+  "1 EQUAL",
+  "NONE",
+  "OK",
+  "non-minimal push allowed without flag"
+ ],
+ [
+  "1 1",
+  "1",
+  "CLEANSTACK,P2SH,WITNESS",
+  "CLEANSTACK",
+  "two items left"
+ ],
+ [
+  "1",
+  "IF",
+  "NONE",
+  "UNBALANCED_CONDITIONAL",
+  "no ENDIF"
+ ],
+ [
+  [
+   0.0
+  ],
+  "",
+  "0x00204ae81572f06e1b88fd5ced7a1a000945432e83e1551e6f721ee9c00b8cc33260",
+  "P2SH,WITNESS",
+  "WITNESS_PROGRAM_WITNESS_EMPTY",
+  "empty witness"
+ ],
+ [
+  [
+   "51",
+   0.0
+  ],
+  "",
+  "0x00204ae81572f06e1b88fd5ced7a1a000945432e83e1551e6f721ee9c00b8cc33260",
+  "P2SH,WITNESS",
+  "OK",
+  "P2WSH of OP_TRUE"
+ ],
+ [
+  [
+   "01",
+   "5187",
+   0.0
+  ],
+  "",
+  "0x00202715be8e2c2c8febd01a6de9f4651a25c5d5540a022010caab1abd37365b10a5",
+  "P2SH,WITNESS",
+  "OK",
+  "P2WSH 1 EQUAL"
+ ],
+ [
+  [
+   "51",
+   0.0
+  ],
+  "1",
+  "0x00204ae81572f06e1b88fd5ced7a1a000945432e83e1551e6f721ee9c00b8cc33260",
+  "P2SH,WITNESS",
+  "WITNESS_MALLEATED",
+  "scriptSig must be empty"
+ ]
+]
